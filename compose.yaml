@@ -1,0 +1,13 @@
+# Intentionally insecure demo for ConfigGuard (all values are fake).
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+  api:
+    image: example/api:1
+    environment:
+      DATABASE_URL: postgres://postgres:admin123@db:5432/app
+      JWT_SECRET: ${JWT_SECRET:-changeme}

@@ -1,0 +1,19 @@
+name: ConfigGuard
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dennislee928/configguard-action@v1
+        with:
+          fail-on: never
